@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>AURA AI</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#080808;--panel:#121212;--panel2:#1a1010;--red:#ff2525;--muted:#a7a7a7;--line:#292020}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#3b0808 0,#080808 42%);color:#f7f7f7;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:900px;margin:auto;padding:20px 16px 34px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.brand{font-weight:900;letter-spacing:2px;font-size:25px;color:#fff}.brand span{color:var(--red)}.tag{font-size:11px;color:#ff7777;border:1px solid #5b1a1a;border-radius:99px;padding:6px 10px}
+h1{font-size:clamp(28px,6vw,44px);margin:8px 0}.accent{color:var(--red)}.sub{color:var(--muted);margin:0 0 22px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.mode{background:linear-gradient(145deg,#1b1010,#111);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;color:white;cursor:pointer}.mode.active{border-color:var(--red);box-shadow:0 0 22px #ff252522}.mode b{display:block;font-size:16px;margin:7px 0}.mode small{color:var(--muted)}
+.panel{background:#101010;border:1px solid var(--line);border-radius:18px;padding:16px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.status{font-size:11px;color:#ff8b8b}.messages{min-height:220px;max-height:48vh;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px 0 14px}
+.msg{padding:12px 14px;border-radius:14px;max-width:90%;white-space:pre-wrap;line-height:1.5}.bot{background:#1b1414;border:1px solid #382020;align-self:flex-start}.user{background:#7d1111;align-self:flex-end}
+.composer{display:flex;gap:8px}.composer input{flex:1;min-width:0;background:#090909;border:1px solid #393030;color:white;padding:14px;border-radius:12px;outline:none}.composer input:focus{border-color:var(--red)}
+button.send{background:var(--red);border:0;color:white;font-weight:800;padding:0 18px;border-radius:12px;cursor:pointer}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{border:1px solid #382020;background:#171010;color:#ddd;padding:8px 11px;border-radius:99px;font-size:12px;cursor:pointer}
+.note{font-size:12px;color:#999;line-height:1.5;margin-top:16px}.features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.feature{background:#111;border:1px solid #282020;border-radius:13px;padding:12px}.feature b{display:block;margin-bottom:4px}.feature small{color:var(--muted)}
+footer{text-align:center;color:#666;font-size:11px;margin-top:26px}
+@media(min-width:650px){.features{grid-template-columns:repeat(4,1fr)}.app{padding-top:30px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">AURA<span>AI</span></div><div class="tag">BETA • FREE STARTER</div></header>
+<h1>Think beyond <span class="accent">limits.</span></h1>
+<p class="sub">Your personal AI workspace. Chat, plan, create and explore.</p>
+<div class="modes">
+<button class="mode active" id="chatMode" onclick="setMode('chat')">◉ <b>Chat Mode</b><small>Ask questions and get help</small></button>
+<button class="mode" id="taskMode" onclick="setMode('task')">✦ <b>Task Mode</b><small>Break work into clear steps</small></button>
+</div>
+<section class="panel">
+<div class="panelhead"><b id="modeTitle">AURA Chat</b><span class="status" id="modeStatus">DEMO MODE</span></div>
+<div class="messages" id="messages"><div class="msg bot">Welcome to AURA AI. I'm your assistant interface. Send a message to try the demo.\n\nHindi/Urdu/English — ask in the language you prefer.</div></div>
+<form class="composer" id="form"><input id="prompt" autocomplete="off" placeholder="Message AURA AI..." aria-label="Message"><button class="send" type="submit">Send</button></form>
+<div class="tools">
+<button class="chip" onclick="quick('Help me plan a study schedule')">Study plan</button>
+<button class="chip" onclick="quick('Explain artificial intelligence simply')">Explain AI</button>
+<button class="chip" onclick="quick('Give me ideas for a website')">Website ideas</button>
+<button class="chip" onclick="quick('Create a step-by-step project plan')">Project plan</button>
+</div>
+</section>
+<div class="features">
+<div class="feature">✧ <b>Aura Research</b><small>Research workflow (connect a provider later)</small></div>
+<div class="feature">◉ <b>Aura Voice</b><small>Voice feature planned</small></div>
+<div class="feature">▧ <b>Aura Files</b><small>Document tools planned</small></div>
+<div class="feature">⌘ <b>Aura Code</b><small>Coding assistant planned</small></div>
+</div>
+<p class="note"><b>Important:</b> This is a working app interface prototype, not yet connected to an AI model. Truly unlimited cloud AI cannot be guaranteed at zero cost. The next step is connecting a free/local open-source model or a provider with a free allowance. Never put a private API key in this public website.</p>
+<footer>AURA AI • Built as a free starter project</footer>
+</div>
+<script>
+let mode='chat';
+function setMode(next){mode=next;document.getElementById('chatMode').classList.toggle('active',mode==='chat');document.getElementById('taskMode').classList.toggle('active',mode==='task');document.getElementById('modeTitle').textContent=mode==='chat'?'AURA Chat':'AURA Tasks';document.getElementById('prompt').placeholder=mode==='chat'?'Message AURA AI...':'Describe a task for AURA...';}
+function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;const box=document.getElementById('messages');box.appendChild(el);box.scrollTop=box.scrollHeight;}
+function quick(t){document.getElementById('prompt').value=t;document.getElementById('form').requestSubmit();}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('prompt');const t=input.value.trim();if(!t)return;add(t,'user');input.value='';if(mode==='chat'){add('Thanks for trying AURA AI! This starter is currently in interface demo mode, so it does not generate model-powered answers yet. Next, connect a local open-source model or an AI provider through a secure backend.','bot');}else{add('Task received. Demo task workflow:\n1. Clarify the goal\n2. Break it into smaller steps\n3. Gather the required information\n4. Complete and review each step\n\nLive task execution will be enabled after an AI backend is connected.','bot');}});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
