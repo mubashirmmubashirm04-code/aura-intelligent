@@ -102,7 +102,7 @@ if(!text)return;
 input.value="";
 addMsg(text,"user");
 history.push({role:"user",content:text});
-const wait=addMsg("AURA soch raha hai...","ai");
+const wait=addMsg("AURA Is Thinking...","ai");
 sendBtn.disabled=true;
 const system=mode==="task"
 ?"You are AURA AI in Task Mode. Break the user's work into clear numbered steps. Reply in the same language as the user. If the user writes Roman Urdu, reply in Roman Urdu."
